@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="540"
+     viewBox="0 0 1600 540" role="img"
+     aria-labelledby="title description">
+  <title id="title">Refund Risk Decision System</title>
+  <desc id="description">
+    Portfolio-safe retail refund risk engineering demonstrator.
+  </desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" x2="1">
+      <stop offset="0%" stop-color="#09090c"/>
+      <stop offset="70%" stop-color="#10090b"/>
+      <stop offset="100%" stop-color="#2b090d"/>
+    </linearGradient>
+
+    <linearGradient id="blade" x1="0" x2="1">
+      <stop offset="0%" stop-color="#8d8d93"/>
+      <stop offset="45%" stop-color="#f4efe6"/>
+      <stop offset="75%" stop-color="#b8b8bd"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="540" fill="url(#background)"/>
+
+  <circle cx="1335" cy="135" r="330" fill="#c91f28" opacity="0.82"/>
+  <circle cx="1335" cy="135" r="255" fill="none"
+          stroke="#f4efe6" stroke-opacity="0.16"/>
+
+  <text x="82" y="92" fill="#c91f28"
+        font-family="monospace" font-size="19"
+        letter-spacing="7">
+    RETAIL RISK / ENGINEERING DEMONSTRATOR
+  </text>
+
+  <text x="78" y="225" fill="#f4efe6"
+        font-family="Georgia, serif" font-size="98"
+        font-weight="700">
+    Refund risk,
+  </text>
+
+  <text x="78" y="328" fill="#c91f28"
+        font-family="Georgia, serif" font-size="98"
+        font-weight="700">
+    under control.
+  </text>
+
+  <text x="84" y="398" fill="#aaa39a"
+        font-family="Arial, sans-serif" font-size="23">
+    XGBoost ranking · deterministic policy · hybrid routing · auditable API
+  </text>
+
+  <text x="84" y="454" fill="#77777e"
+        font-family="monospace" font-size="16"
+        letter-spacing="2">
+    REAL TRANSACTION LINEAGE / DECLARED SEMI-SYNTHETIC OUTCOMES
+  </text>
+
+  <g transform="translate(1070 355) rotate(-31)">
+    <rect x="-180" y="-17" width="205" height="34" rx="7"
+          fill="#16161a" stroke="#b08e60" stroke-width="7"/>
+    <path d="M-165 -15 L-135 15 L-105 -15 L-75 15 L-45 -15 L-15 15"
+          fill="none" stroke="#b08e60" stroke-width="10"/>
+    <rect x="15" y="-49" width="25" height="98"
+          fill="#8d1118" stroke="#c91f28" stroke-width="7"/>
+    <path d="M40 -17 L365 -17 Q435 -12 488 0
+             Q435 12 365 17 L40 17 Z"
+          fill="url(#blade)" stroke="#f4efe6" stroke-width="4"
+          filter="url(#glow)"/>
+    <path d="M75 0 L415 0"
+          stroke="#73737a" stroke-width="5" opacity="0.65"/>
+  </g>
+
+  <text x="1450" y="465" fill="#f4efe6"
+        opacity="0.62" font-size="92"
+        font-family="serif">
+    制御
+  </text>
+</svg>
