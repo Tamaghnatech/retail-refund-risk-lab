@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Local datasets
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Generated ML artifacts
+artifacts/*
+!artifacts/.gitkeep
+
+# Local system files
+.DS_Store
+
+# Python packaging metadata
+*.egg-info/
+build/
+dist/

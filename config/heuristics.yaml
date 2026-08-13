@@ -1,0 +1,119 @@
+policy:
+  name: refund-risk-policy
+  version: 1.0.0
+  description: >
+    Demonstration policy for a semi-synthetic refund fraud system.
+    These are not Nordstrom production rules or thresholds.
+
+thresholds:
+  manual_review_at: 25
+  restrict_at: 70
+
+rules:
+  - id: IDENTITY_AND_CONDITION_MISMATCH
+    description: Identity and returned-item condition both conflict.
+    points: 65
+    hard_block: true
+    match: all
+    conditions:
+      - field: identity_mismatch
+        operator: eq
+        value: 1
+      - field: condition_mismatch
+        operator: eq
+        value: 1
+
+  - id: POSSIBLE_ITEM_SWITCH
+    description: Item condition conflicts and purchase linkage is weak.
+    points: 45
+    hard_block: false
+    match: all
+    conditions:
+      - field: condition_mismatch
+        operator: eq
+        value: 1
+      - field: matched_value_ratio
+        operator: lt
+        value: 0.50
+
+  - id: EXTREME_RETURN_VELOCITY
+    description: Four or more return events were observed in 30 days.
+    points: 28
+    hard_block: false
+    match: all
+    conditions:
+      - field: returns_30d
+        operator: gte
+        value: 4
+
+  - id: LINKED_ACCOUNT_CLUSTER
+    description: The same operational identity is linked to multiple accounts.
+    points: 24
+    hard_block: false
+    match: all
+    conditions:
+      - field: linked_accounts_30d
+        operator: gte
+        value: 4
+
+  - id: RECEIPTLESS_HIGH_VALUE
+    description: High-value return without an original receipt.
+    points: 22
+    hard_block: false
+    match: all
+    conditions:
+      - field: receipt_present
+        operator: eq
+        value: 0
+      - field: gross_value
+        operator: gte
+        value: 500
+
+  - id: UNLINKED_PRODUCT_RETURN
+    description: Most returned value cannot be linked to an earlier purchase.
+    points: 20
+    hard_block: false
+    match: all
+    conditions:
+      - field: matched_value_ratio
+        operator: lt
+        value: 0.20
+
+  - id: REPEATED_CANCELLATION_PATTERN
+    description: Customer has a high historical cancellation rate.
+    points: 16
+    hard_block: false
+    match: all
+    conditions:
+      - field: previous_cancellation_count
+        operator: gte
+        value: 3
+      - field: historical_cancellation_rate
+        operator: gt
+        value: 0.35
+
+  - id: NEW_CUSTOMER_HIGH_VALUE
+    description: High-value return early in observed customer history.
+    points: 15
+    hard_block: false
+    match: all
+    conditions:
+      - field: customer_tenure_days
+        operator: lt
+        value: 30
+      - field: gross_value
+        operator: gte
+        value: 750
+
+  - id: EXACT_REVERSAL_PROTECTION
+    description: Fully linked exact reversals reduce risk.
+    points: -30
+    hard_block: false
+    match: all
+    conditions:
+      - field: exact_reversal_ratio
+        operator: gte
+        value: 0.99
+      - field: matched_value_ratio
+        operator: gte
+        value: 0.99
